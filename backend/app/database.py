@@ -25,6 +25,9 @@ SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 def create_tables():
     """Create all database tables."""
     try:
+        from app.core.database import Base as CoreBase
+        from app.models import VideoJob  # noqa: F401 - register model on CoreBase
+        CoreBase.metadata.create_all(bind=engine)
         Base.metadata.create_all(bind=engine)
         logger.info("Database tables created successfully")
     except Exception as e:

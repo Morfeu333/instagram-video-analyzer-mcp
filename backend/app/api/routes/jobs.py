@@ -45,6 +45,7 @@ class SystemStatsResponse(BaseModel):
 file_manager = FileManager()
 
 
+@router.get("", response_model=JobListResponse)
 @router.get("/", response_model=JobListResponse)
 async def list_jobs(
     page: int = Query(1, ge=1, description="Page number"),
